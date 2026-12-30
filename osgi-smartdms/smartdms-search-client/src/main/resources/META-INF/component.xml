@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0"
+               name="SmartDMS.SearchClient"
+               immediate="true">
+    <implementation class="com.smartdms.osgi.search.client.SearchOSGiClient"/>
+    <reference name="searchService"
+               interface="com.smartdms.osgi.search.ifce.ISearchService"
+               cardinality="1..1"
+               policy="dynamic"
+               bind="gotService"
+               unbind="lostService"/>
+</scr:component>

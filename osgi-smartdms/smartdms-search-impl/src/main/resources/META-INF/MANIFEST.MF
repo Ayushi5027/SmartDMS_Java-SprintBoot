@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: SmartDMS Search Implementation Bundle
+Bundle-SymbolicName: com.smartdms.osgi.search.impl
+Bundle-Version: 1.0.0
+Import-Package: com.smartdms.osgi.search.ifce;version="1.0.0",
+ com.smartdms.osgi.search.model;version="1.0.0",
+ org.osgi.framework,
+ org.osgi.service.component
+DynamicImport-Package: org.apache.pdfbox,
+ org.apache.pdfbox.text,
+ org.apache.pdfbox.pdmodel
+Service-Component: META-INF/ocr-component.xml, META-INF/search-component.xml
