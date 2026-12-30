@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="SmartDMS.OcrService">
+    <implementation class="com.smartdms.osgi.search.impl.OcrServiceImpl"/>
+    <service>
+        <provide interface="com.smartdms.osgi.search.ifce.IOcrService"/>
+    </service>
+</scr:component>

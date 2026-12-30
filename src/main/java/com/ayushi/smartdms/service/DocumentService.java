@@ -21,15 +21,18 @@ public class DocumentService {
     private final DocumentRepository documentRepository;
     private final UserRepository userRepository;
     private final AuditLogService auditLogService;
+    private final OcrService ocrService;
 
     private final String uploadDir = "uploads/";
 
     public DocumentService(DocumentRepository documentRepository,
                            UserRepository userRepository,
-                           AuditLogService auditLogService) {
+                           AuditLogService auditLogService,
+                           OcrService ocrService) {
         this.documentRepository = documentRepository;
         this.userRepository = userRepository;
         this.auditLogService = auditLogService;
+        this.ocrService = ocrService;
     }
 
     public Document uploadDocument(String title, String description, String category, Long userId, MultipartFile file) {
@@ -57,6 +60,7 @@ public class DocumentService {
             document.setStatus(DocumentStatus.UPLOADED);
             document.setUploadedAt(LocalDateTime.now());
             document.setUploadedBy(user);
+            document.setExtractedText(ocrService.extractText(filePath, file.getContentType(), file.getOriginalFilename()));
 
             Document savedDocument = documentRepository.save(document);
 

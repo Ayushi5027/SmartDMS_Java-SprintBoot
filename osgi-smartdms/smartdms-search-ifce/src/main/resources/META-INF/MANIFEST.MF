@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: SmartDMS Search Interface Bundle
+Bundle-SymbolicName: com.smartdms.osgi.search.ifce
+Bundle-Version: 1.0.0
+Export-Package: com.smartdms.osgi.search.ifce;version="1.0.0",
+ com.smartdms.osgi.search.model;version="1.0.0"
